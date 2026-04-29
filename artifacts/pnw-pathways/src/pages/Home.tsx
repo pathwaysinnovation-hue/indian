@@ -98,7 +98,7 @@ export default function Home() {
       </nav>
 
       {/* HERO */}
-      <section id="home" className="min-h-[100dvh] bg-pnw-cream flex flex-col items-center justify-center text-center px-8 pt-28 pb-20 relative overflow-hidden">
+      <section id="home" className="bg-pnw-cream flex flex-col items-center justify-center text-center px-8 pt-24 pb-14 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{
           background: 'radial-gradient(ellipse at 50% 30%, rgba(26,58,42,0.05) 0%, transparent 70%)'
         }}></div>
@@ -109,7 +109,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
-          className="w-[min(440px,82vw)] h-auto mb-10 relative z-10 select-none"
+          className="w-[min(280px,60vw)] h-auto mb-6 relative z-10 select-none"
           data-testid="img-hero-logo"
         />
 
@@ -117,7 +117,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-          className="text-[1.2rem] text-pnw-ink max-w-[620px] leading-[1.7] mx-auto mb-10 relative z-10"
+          className="text-[1.1rem] text-pnw-ink max-w-[620px] leading-[1.65] mx-auto mb-7 relative z-10"
           style={{ fontFamily: "var(--app-font-body-serif)" }}
         >
           A Pacific Northwest non-profit connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers.
@@ -137,14 +137,6 @@ export default function Home() {
           </Button>
         </motion.div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-pnw-ink-soft text-[0.7rem] tracking-[0.15em] uppercase flex flex-col items-center gap-2 font-medium">
-          <motion.div
-            animate={{ opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 2, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }}
-            className="w-[1px] h-10 bg-gradient-to-b from-pnw-forest/40 to-transparent"
-          />
-          Scroll
-        </div>
       </section>
 
       {/* MISSION */}
