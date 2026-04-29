@@ -5,6 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ScholarshipCategory from "@/pages/ScholarshipCategory";
+import InternshipCategory from "@/pages/InternshipCategory";
+import JobCategory from "@/pages/JobCategory";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +15,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/scholarships/:slug" component={ScholarshipCategory} />
+      <Route path="/internships/:slug" component={InternshipCategory} />
+      <Route path="/jobs/:slug" component={JobCategory} />
       <Route component={NotFound} />
     </Switch>
   );

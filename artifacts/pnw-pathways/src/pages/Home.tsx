@@ -27,10 +27,11 @@ import {
   FormLabel,
   FormMessage
 } from "@/components/ui/form";
-import { MapPin, Mail, Instagram, DollarSign, ShoppingBag, Laptop, HeartPulse, Coffee, Package, GraduationCap, ArrowRight } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Mail, Instagram, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { SCHOLARSHIP_CATEGORIES } from "@/data/scholarships";
+import { INTERNSHIP_CATEGORIES } from "@/data/internships";
+import { JOB_CATEGORIES } from "@/data/jobs";
 import logoImg from "@/assets/pnw-logo.png";
 
 const formSchema = z.object({
@@ -312,115 +313,72 @@ export default function Home() {
         </div>
       </section>
 
-      {/* OPPORTUNITIES */}
+      {/* OPPORTUNITIES — Internships by Career Field */}
       <section id="opportunities" className="py-24 px-8 bg-pnw-white">
         <div className="max-w-[1100px] mx-auto">
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-pnw-sage mb-3">
             Explore & Experience
           </motion.p>
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
-            Internships & Tours
+            Internships
           </motion.h2>
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-ink max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
-            Hands-on experiences open doors. Browse internship programs and campus/workplace tours tailored for underrepresented students.
+            Paid, hands-on programs at PNW employers — organized by career field so you can find what fits your future. Click a field to see every program we've curated.
           </motion.p>
 
-          <Tabs defaultValue="internships" className="mt-8">
-            <TabsList className="bg-transparent border-b border-pnw-sage/15 w-full justify-start h-auto p-0 rounded-none mb-6">
-              <TabsTrigger value="internships" className="px-5 py-2.5 text-[0.85rem] font-semibold text-pnw-ink-soft data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
-                Internships
-              </TabsTrigger>
-              <TabsTrigger value="tours" className="px-5 py-2.5 text-[0.85rem] font-semibold text-pnw-ink-soft data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
-                Campus & Workplace Tours
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="internships">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
-                {[
-                  {
-                    org: "Microsoft", title: "LEAP Internship Program",
-                    meta: "Redmond, WA · Paid · 12 weeks",
-                    desc: "Designed for career-changers and underrepresented candidates. Coding experience in software engineering roles.",
-                    link: "https://careers.microsoft.com"
-                  },
-                  {
-                    org: "Amazon", title: "Amazon Future Engineer",
-                    meta: "Seattle, WA · Paid · Summer",
-                    desc: "Paid internships and scholarships for high school and college students from underserved communities interested in computer science.",
-                    link: "https://amazonfutureengineer.com"
-                  },
-                  {
-                    org: "City of Seattle", title: "Summer Youth Employment",
-                    meta: "Seattle, WA · Paid · Ages 16–24",
-                    desc: "Paid work experience across city departments for young people in Seattle, with priority for youth from low-income families.",
-                    link: "https://seattle.gov"
-                  },
-                  {
-                    org: "Boeing", title: "Intern & Co-op Program",
-                    meta: "Renton, WA · Paid · Year-round",
-                    desc: "Engineering, business, and tech internships with one of the Pacific Northwest's largest employers. Diverse candidates encouraged.",
-                    link: "https://boeing.com/careers"
-                  }
-                ].map((opp, idx) => (
-                  <motion.div key={idx} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} 
-                    className="border border-pnw-sage/15 rounded-2xl p-6 bg-pnw-cream transition-all duration-300 hover:border-pnw-sage hover:shadow-[0_8px_24px_rgba(26,58,42,0.08)] flex flex-col">
-                    <div className="text-[0.72rem] font-semibold tracking-wider uppercase text-pnw-sage mb-1.5">{opp.org}</div>
-                    <div className="font-serif text-[1.05rem] font-bold text-pnw-forest mb-1.5">{opp.title}</div>
-                    <div className="flex items-center gap-1.5 text-[0.8rem] text-pnw-ink-soft mb-3">
-                      <MapPin className="w-3 h-3" /> {opp.meta}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+            {INTERNSHIP_CATEGORIES.map((cat, idx) => {
+              const CIcon = cat.icon;
+              return (
+                <motion.div
+                  key={cat.slug}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-80px" }}
+                  variants={fadeUp}
+                  custom={idx}
+                >
+                  <Link
+                    href={`/internships/${cat.slug}`}
+                    className="group block h-full bg-pnw-cream border border-pnw-sage/20 rounded-2xl p-6 transition-all duration-300 hover:border-pnw-sage/45 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(26,58,42,0.08)]"
+                    data-testid={`link-internship-category-${cat.slug}`}
+                  >
+                    <div className="flex items-start justify-between mb-5">
+                      <div className="w-12 h-12 rounded-xl bg-pnw-mist border border-pnw-sage/20 flex items-center justify-center text-pnw-sage group-hover:bg-pnw-sage group-hover:text-pnw-cream transition-colors">
+                        <CIcon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[0.7rem] font-semibold tracking-wider uppercase text-pnw-sage mt-2">
+                        {cat.internships.length} listed
+                      </span>
                     </div>
-                    <div className="text-[0.85rem] text-pnw-ink leading-relaxed mb-4 flex-grow">{opp.desc}</div>
-                    <a href={opp.link} target="_blank" rel="noopener noreferrer" className="inline-block bg-pnw-forest text-pnw-cream rounded-full px-4 py-2 text-[0.78rem] font-semibold text-center hover:bg-pnw-sage transition-colors self-start mt-auto">
-                      View Program →
-                    </a>
-                  </motion.div>
-                ))}
-              </div>
-            </TabsContent>
+                    <div className="font-serif text-[1.2rem] font-bold text-pnw-forest mb-2 leading-snug">
+                      {cat.name}
+                    </div>
+                    <p
+                      className="text-[0.95rem] text-pnw-ink leading-snug mb-5"
+                      style={{ fontFamily: "var(--app-font-body-serif)" }}
+                    >
+                      {cat.short}
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-pnw-sage text-[0.82rem] font-semibold border-b border-pnw-sage/30 pb-0.5 group-hover:text-pnw-forest group-hover:border-pnw-forest/40 transition-colors">
+                      Explore field
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
 
-            <TabsContent value="tours">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
-                {[
-                  {
-                    org: "University of Washington", title: "Husky Experience Preview",
-                    meta: "Seattle, WA · Free · Ongoing",
-                    desc: "Campus tours and info sessions tailored for first-generation and underrepresented prospective students.",
-                    link: "https://admit.washington.edu"
-                  },
-                  {
-                    org: "Google Seattle", title: "Tech Workplace Visit",
-                    meta: "South Lake Union, Seattle · Free",
-                    desc: "Arranged visits to Google's Seattle office for underrepresented student groups. Contact us to help coordinate.",
-                    link: "mailto:pathwaysinnovation@gmail.com"
-                  },
-                  {
-                    org: "WSU Pullman", title: "Cougar Preview Days",
-                    meta: "Pullman, WA · Free",
-                    desc: "Washington State University campus visit days with special programming for underrepresented prospective students.",
-                    link: "https://admissions.wsu.edu"
-                  }
-                ].map((opp, idx) => (
-                  <motion.div key={idx} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} 
-                    className="border border-pnw-sage/15 rounded-2xl p-6 bg-pnw-cream transition-all duration-300 hover:border-pnw-sage hover:shadow-[0_8px_24px_rgba(26,58,42,0.08)] flex flex-col">
-                    <div className="text-[0.72rem] font-semibold tracking-wider uppercase text-pnw-sage mb-1.5">{opp.org}</div>
-                    <div className="font-serif text-[1.05rem] font-bold text-pnw-forest mb-1.5">{opp.title}</div>
-                    <div className="flex items-center gap-1.5 text-[0.8rem] text-pnw-ink-soft mb-3">
-                      <MapPin className="w-3 h-3" /> {opp.meta}
-                    </div>
-                    <div className="text-[0.85rem] text-pnw-ink leading-relaxed mb-4 flex-grow">{opp.desc}</div>
-                    <a href={opp.link} target="_blank" rel="noopener noreferrer" className="inline-block bg-pnw-forest text-pnw-cream rounded-full px-4 py-2 text-[0.78rem] font-semibold text-center hover:bg-pnw-sage transition-colors self-start mt-auto">
-                      {opp.link.includes('mailto') ? 'Request Tour →' : 'Book Tour →'}
-                    </a>
-                  </motion.div>
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp}
+            className="text-center p-10 border border-dashed border-pnw-sage/30 rounded-2xl mt-8 text-pnw-ink-soft italic text-[1.05rem] leading-relaxed"
+            style={{ fontFamily: "var(--app-font-body-serif)" }}>
+            New programs are added each season. <button onClick={() => scrollTo('newsletter')} className="not-italic font-semibold text-pnw-sage hover:text-pnw-forest underline-offset-4 hover:underline transition-colors">Sign up for the newsletter</button> so you never miss an application window.
+          </motion.div>
         </div>
       </section>
 
-      {/* JOBS */}
+      {/* JOBS — by Career Field */}
       <section id="jobs" className="py-24 px-8 bg-pnw-cream">
         <div className="max-w-[1100px] mx-auto">
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-pnw-sage mb-3">
@@ -430,70 +388,55 @@ export default function Home() {
             Jobs in the Area
           </motion.h2>
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-ink max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
-            Entry-level and part-time opportunities from employers in the Pacific Northwest who value diverse talent.
+            Entry-level and part-time roles from PNW employers who value diverse talent — organized by career field so you can find what fits your life. Click a field to see every opening we've curated.
           </motion.p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-            {[
-              {
-                icon: ShoppingBag, company: "REI Co-op", title: "Retail Sales Specialist",
-                tags: ["Part-time", "Entry-level", "Seattle"],
-                pay: "$18–$21/hr + benefits",
-                desc: "Customer-facing role in outdoor retail. Great for students. Flexible scheduling and employee discounts."
-              },
-              {
-                icon: Laptop, company: "T-Mobile", title: "Customer Experience Associate",
-                tags: ["Full-time", "Entry-level", "PNW"],
-                pay: "$17–$20/hr + commission",
-                desc: "Help customers in retail stores. Training provided. Growth opportunities within a large, diverse company."
-              },
-              {
-                icon: HeartPulse, company: "UW Medicine", title: "Patient Services Representative",
-                tags: ["Full-time", "Healthcare", "Seattle"],
-                pay: "$20–$24/hr",
-                desc: "Front-desk and administrative role within a leading healthcare system. Great entry point for healthcare careers."
-              },
-              {
-                icon: Coffee, company: "Starbucks", title: "Barista / Shift Supervisor",
-                tags: ["Flexible", "Entry-level", "Multiple Locations"],
-                pay: "$17–$22/hr + college tuition benefit",
-                desc: "Starbucks offers full tuition coverage through ASU Online for all partners (employees). Excellent for students."
-              },
-              {
-                icon: Package, company: "Amazon", title: "Fulfillment Associate",
-                tags: ["Full-time", "Physical", "Kent / Renton"],
-                pay: "$18–$22/hr + benefits from day 1",
-                desc: "Warehouse and logistics roles with immediate benefits, including career choice tuition program and health insurance."
-              },
-              {
-                icon: GraduationCap, company: "Seattle Public Schools", title: "Paraeducator / Tutor",
-                tags: ["Part-time", "Education", "Seattle"],
-                pay: "$19–$23/hr",
-                desc: "Support teachers in classrooms across Seattle. No degree required. Make a difference while earning income."
-              }
-            ].map((job, idx) => (
-              <motion.div key={idx} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} 
-                className="bg-pnw-white border border-pnw-sage/10 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(26,58,42,0.1)]">
-                <div className="w-11 h-11 rounded-xl bg-pnw-mist flex items-center justify-center text-pnw-sage mb-4">
-                  <job.icon className="w-5 h-5" />
-                </div>
-                <div className="text-[0.72rem] font-semibold tracking-wider uppercase text-pnw-sage">{job.company}</div>
-                <div className="font-serif text-[1.05rem] font-bold text-pnw-forest my-1">{job.title}</div>
-                <div className="flex flex-wrap gap-1.5 my-2.5">
-                  {job.tags.map(tag => (
-                    <span key={tag} className="bg-pnw-mist text-pnw-sage text-[0.7rem] font-medium px-2.5 py-0.5 rounded-lg">{tag}</span>
-                  ))}
-                </div>
-                <div className="flex items-center gap-1.5 text-[0.85rem] text-pnw-ink-soft mb-2">
-                  <DollarSign className="w-3.5 h-3.5" /> {job.pay}
-                </div>
-                <div className="text-[0.82rem] text-pnw-ink-soft leading-relaxed">{job.desc}</div>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+            {JOB_CATEGORIES.map((cat, idx) => {
+              const CIcon = cat.icon;
+              return (
+                <motion.div
+                  key={cat.slug}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-80px" }}
+                  variants={fadeUp}
+                  custom={idx}
+                >
+                  <Link
+                    href={`/jobs/${cat.slug}`}
+                    className="group block h-full bg-pnw-white border border-pnw-sage/15 rounded-2xl p-6 transition-all duration-300 hover:border-pnw-sage/45 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(26,58,42,0.1)]"
+                    data-testid={`link-job-category-${cat.slug}`}
+                  >
+                    <div className="flex items-start justify-between mb-5">
+                      <div className="w-12 h-12 rounded-xl bg-pnw-mist border border-pnw-sage/20 flex items-center justify-center text-pnw-sage group-hover:bg-pnw-sage group-hover:text-pnw-cream transition-colors">
+                        <CIcon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[0.7rem] font-semibold tracking-wider uppercase text-pnw-sage mt-2">
+                        {cat.jobs.length} listed
+                      </span>
+                    </div>
+                    <div className="font-serif text-[1.2rem] font-bold text-pnw-forest mb-2 leading-snug">
+                      {cat.name}
+                    </div>
+                    <p
+                      className="text-[0.95rem] text-pnw-ink leading-snug mb-5"
+                      style={{ fontFamily: "var(--app-font-body-serif)" }}
+                    >
+                      {cat.short}
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-pnw-sage text-[0.82rem] font-semibold border-b border-pnw-sage/30 pb-0.5 group-hover:text-pnw-forest group-hover:border-pnw-forest/40 transition-colors">
+                      Explore field
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
-          
+
           <p className="text-center mt-10 text-[0.85rem] text-pnw-ink-soft">
-            Job listings are curated periodically. For the most current openings, <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline">email us</a> or follow us on Instagram <a href="https://instagram.com/pnw.pathways" target="_blank" rel="noopener noreferrer" className="text-pnw-sage hover:underline">@pnw.pathways</a>.
+            Listings are refreshed regularly. For the most current openings, <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline">email us</a> or follow us on Instagram <a href="https://instagram.com/pnw.pathways" target="_blank" rel="noopener noreferrer" className="text-pnw-sage hover:underline">@pnw.pathways</a>.
           </p>
         </div>
       </section>

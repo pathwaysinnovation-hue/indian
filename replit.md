@@ -12,6 +12,10 @@ Dynamic features:
 - Newsletter signup persists to `newsletter_subscribers` table
 - Live subscriber count surfaced via `/api/newsletter/stats`
 
+Content model:
+- Scholarships, Internships, and Jobs are all organized by **career-field categories** with a shared shape: `slug`, `name`, `short`, `blurb`, lucide `icon`, and an array of items. Source-of-truth data files live at `artifacts/pnw-pathways/src/data/{scholarships,internships,jobs}.ts` with `getCategoryBySlug` / `getInternshipCategoryBySlug` / `getJobCategoryBySlug` helpers.
+- Home page renders **category overview cards** for each section that link to dedicated category detail pages: `/scholarships/:slug`, `/internships/:slug`, `/jobs/:slug` (registered in `App.tsx`). Each detail page shares the same template (forest header, item grid, "other fields" grid, footer).
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
