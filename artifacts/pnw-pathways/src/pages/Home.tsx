@@ -120,7 +120,7 @@ export default function Home() {
           className="text-[1.1rem] text-pnw-ink max-w-[620px] leading-[1.65] mx-auto mb-7 relative z-10"
           style={{ fontFamily: "var(--app-font-body-serif)" }}
         >
-          A Pacific Northwest non-profit connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers.
+          A Pacific Northwest group foccsing on connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers.
         </motion.p>
 
         <motion.div
